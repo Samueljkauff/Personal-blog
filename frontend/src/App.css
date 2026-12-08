@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+.page-content {
+  background-color: var(--bg-s);
+}
+
+.switch-outter {
+  background-color: var(--bg);
+  border-color: var(--text-h);
+}
+
+.switch-inner {
+  background-color: var(--text-h);
+}
