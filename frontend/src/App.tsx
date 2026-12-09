@@ -4,6 +4,7 @@ import { NavBar } from './components/NavBar'
 import { Layout } from './layouts/Layout'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
+import { Admin } from './pages/Admin'
 
 function App() {
 
@@ -12,6 +13,7 @@ function App() {
       <Route element={<Layout nav={<NavBar/>} />}>
           <Route path='/about' element={<About/>} />
           <Route path='/' element={<Home/>} />
+          <Route path='/admin' element={<Admin />} />
       </Route>
     </Routes>
 
