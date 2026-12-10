@@ -3,7 +3,7 @@ CREATE TABLE users (
     email VARCHAR(50) NOT NULL,
     first_name VARCHAR(15) NOT NULL,
     last_name VARCHAR(15) NOT NULL,
-    password_hash VARCHAR(30) NOT NULL,
+    password_hash VARCHAR(128) NOT NULL,
     CONSTRAINT chk_password_hash_length CHECK (LENGTH(password_hash) > 8)
 );
 
