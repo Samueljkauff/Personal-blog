@@ -1,8 +1,7 @@
 package com.example.blog_backend.service;
 
-import java.util.Optional;
-
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -11,6 +10,7 @@ import com.example.blog_backend.dto.response.AuthResponse;
 import com.example.blog_backend.model.User;
 import com.example.blog_backend.repository.UserRepository;
 
+@Service
 public class AuthService {
 
     private final BCryptPasswordEncoder pwEncoder = new BCryptPasswordEncoder();
@@ -25,7 +25,7 @@ public class AuthService {
             .orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED, "Invalid email or password"
         ));
-
+        System.out.println(pwEncoder.matches("Lizadr.77", found.getPasswordHash()));
         if (!pwEncoder.matches(request.password(), found.getPasswordHash())) {
             throw new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED, "Invalid email or password"

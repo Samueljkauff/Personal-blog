@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { SubmitEvent } from "react";
 import { Input } from "../components/Input";
 import { Button } from "../components/Button";
 import type { User } from "../interfaces/User";
@@ -8,41 +9,68 @@ export function Admin() {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    let [error, setError] = useState('');
 
-    async function handleSubmit() {
-        const user = { email, password } as User
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
 
-        const hey = authService.login(user);
+        if(!password.trim() || !email.trim()) {
+            return;
+        }
 
-        console.log(hey);
+        try {
+            setError('');
+
+            const user = {
+                email: email.trim().toLowerCase(),
+                password
+            };
+
+            const response = await authService.login(user);
+
+            console.log(response);
+
+        } catch (err) {
+            setError('Invalid email or password');
+        }
     }
 
     function handleReset() {
-        
+        setEmail('');
+        setPassword('');
     }
 
     return (
-        <form>
-            <h1>Welcome Back Sam!</h1>
-            <p>Enter your credentials and track your learning.</p>
-            <Input
-                value={email}
-                type="text"
-                placeholder="Enter your email"
-                label="Email"
-                onChange={(event) => setEmail(event.currentTarget.value)}
-            />
-            <Input
-                value={password}
-                type="password"
-                placeholder="Enter your password"
-                label="Password"
-                onChange={(event) => setPassword(event.currentTarget.value)}
-            />
-            <div>
-                <Button type="reset" label="Reset" onClick={handleReset} />
-                <Button type="submit" label="Submit" onClick={handleSubmit} />
+        <div className="flex justify-center items-center w-full h-full">
+            <form className="card flex flex-col w-1/2 h-2/3 items-center justify-around" onSubmit={handleSubmit}>
+            <div className="flex w-full flex-col items-center gap-2">
+                <h1 className="text-3xl">Welcome Back Sam!</h1>
+                <p>Enter your credentials and track your learning.</p>
+                <hr className="w-full" />
             </div>
-        </form>
+            <div className="flex w-7/8 flex-col gap-8">
+                <Input
+                    value={email}
+                    type="text"
+                    placeholder="Enter your email"
+                    label="Email"
+                    onChange={(event) => setEmail(event.currentTarget.value)}
+                    className=""
+                />
+                <Input
+                    value={password}
+                    type="password"
+                    placeholder="Enter your password"
+                    label="Password"
+                    onChange={(event) => setPassword(event.currentTarget.value)}
+                />
+                <p className="text-red-600! text-xs text-center">{error}</p>
+            </div>
+                <div className="flex flex-rol justify-between w-7/8">
+                    <Button type="reset" label="Reset" onClick={handleReset} />
+                    <Button type="submit" label="Submit" />
+                </div>
+            </form>
+        </div>
     );
 }
