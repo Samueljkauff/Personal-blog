@@ -11,8 +11,9 @@ CREATE TABLE posts (
     post_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INT REFERENCES users(user_id),
     title VARCHAR(255) NOT NULL UNIQUE,
+    category VARCHAR(120) NOT NULL UNIQUE,
     description TEXT NOT NULL,
-    images VARCHAR(128),
+    images VARCHAR(2048),
     created_at TIMESTAMPTZ NOT NULL,
     updated_at TIMESTAMPTZ
 );

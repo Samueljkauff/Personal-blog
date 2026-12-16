@@ -2,10 +2,12 @@ import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { Input } from "../components/Input";
 import { Button } from "../components/Button";
-import type { User } from "../interfaces/User";
 import * as authService from '../axios/authService';
+import { useNavigate } from "react-router";
 
 export function Admin() {
+
+    const nav = useNavigate();
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -27,8 +29,12 @@ export function Admin() {
             };
 
             const response = await authService.login(user);
-
-            console.log(response);
+            
+            if(!response) {
+                return;
+            } else {
+                nav('/about')
+            }
 
         } catch (err) {
             setError('Invalid email or password');
