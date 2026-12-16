@@ -5,8 +5,17 @@ import { Layout } from './layouts/Layout'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
 import { Admin } from './pages/Admin'
+import { useEffect } from 'react'
+import { getCsrfToken } from './axios/authService'
 
 function App() {
+
+    useEffect(() => {
+        getCsrfToken()
+            .catch((error) => {
+                console.error("Failed to initialize CSRF token:", error);
+            });
+    }, []);
 
   return (
     <Routes>
