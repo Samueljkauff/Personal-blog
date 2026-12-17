@@ -10,8 +10,8 @@ export function About() {
                 </div>
                 <div className="flex flex-col gap-3">
                     <h2 className="text-2xl">Introduction</h2>
-                    <p>Hello and welcome to my leanring blog. My name is Sam Kauffman and his is my platform where I can post about my learning progress and milestones.
-                        This blog primarily outline my software learning but might touch on other things.
+                    <p>Hello and welcome to my learning blog. My name is Sam Kauffman and this is my platform where I can post about my learning progress and milestones.
+                        This blog primarily outline my software development learning but might touch on other topics.
                     </p>
                 </div>
                 <div className="flex flex-col gap-3">
@@ -19,7 +19,7 @@ export function About() {
                     <p>My name is Sam Kauffman. I am a software engineer from Louisville Kentucky. I have been programming since
                         I first started attending Bellarmine Univeristy in 2022. This is where I obtained my Bachelors of art in computer science. I specialize in
                         web development and design all around the stack. With my favorite part of the stack being the frontend, I am still happy to learn
-                        and develop on the backend. You can view my personal acheievements on <a className="underline hover:text-blue-500 text-[#c084fc]" href="https://sam-kauffman-portfolio.mooo.com/">my portfolio</a>.
+                        and develop on the backend. You can view my personal achievements on <a className="underline hover:text-blue-500 text-[#c084fc]" href="https://sam-kauffman-portfolio.mooo.com/">my portfolio</a>.
                         Anyways I hope you find joy in seeing my brain expansion, thanks for stopping by.
                     </p>
                 </div>

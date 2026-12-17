@@ -5,10 +5,12 @@ import { Layout } from './layouts/Layout'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
 import { Admin } from './pages/Admin'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { getCsrfToken } from './axios/authService'
 
 function App() {
+
+  const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
         getCsrfToken()
@@ -21,8 +23,8 @@ function App() {
     <Routes>
       <Route element={<Layout nav={<NavBar/>} />}>
           <Route path='/about' element={<About/>} />
-          <Route path='/' element={<Home/>} />
-          <Route path='/admin' element={<Admin />} />
+          <Route path='/' element={<Home isAdmin={isAdmin} />} />
+          <Route path='/admin' element={<Admin setIsAdmin={setIsAdmin} />} />
       </Route>
     </Routes>
 

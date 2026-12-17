@@ -1,10 +1,10 @@
 
 export interface Content {
     postId?: number,
-    userId: string,
+    userId: number,
     title: string,
     description: string,
     images?: string,
-    created_at?: string,
-    updated_at?: string,
+    createdAt?: string,
+    updatedAt?: string,
 }

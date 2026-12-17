@@ -7,7 +7,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.example.blog_backend.dto.LoginResult;
 import com.example.blog_backend.dto.request.AuthRequest;
-import com.example.blog_backend.dto.response.AuthResponse;
 import com.example.blog_backend.model.User;
 import com.example.blog_backend.repository.UserRepository;
 import com.example.blog_backend.security.JwtService;

@@ -5,7 +5,11 @@ import { Button } from "../components/Button";
 import * as authService from '../axios/authService';
 import { useNavigate } from "react-router";
 
-export function Admin() {
+interface AdminProps {
+    setIsAdmin: (value: boolean) => void,
+}
+
+export function Admin({ setIsAdmin }: AdminProps) {
 
     const nav = useNavigate();
 
@@ -33,6 +37,7 @@ export function Admin() {
             if(!response) {
                 return;
             } else {
+                setIsAdmin(true);
                 nav('/about')
             }
 
