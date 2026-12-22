@@ -38,8 +38,8 @@ function Dialog({ inputs, onSubmit, onClose }: DialogProps) {
     };
 
     return (
-        <dialog className="w-full h-full">
-            <form onSubmit={handleSubmit}>
+        <dialog className=" flex flex-col justify-center items-center fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 m-0 w-1/2 h-1/2" open>
+            <form onSubmit={handleSubmit} className="w-3/4 h-full">
                 <h1>Create a New Post</h1>
                 <hr />
 
