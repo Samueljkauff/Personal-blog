@@ -2,9 +2,17 @@ import { useState } from "react";
 import { Button } from "../components/Button";
 import Categories from "../components/Categories";
 import type { Content } from "../interfaces/Content";
+import Dialog from "../components/Dialog";
 
 interface HomeProps {
     isAdmin: boolean,
+}
+
+interface InputConfig {
+    name: string;
+    type: 'text' | 'textarea';
+    label: string;
+    placeholder: string;
 }
 
 export function Home({ isAdmin }: HomeProps) {
@@ -20,11 +28,34 @@ export function Home({ isAdmin }: HomeProps) {
     }]);
 
     const [categories, setCategories] = useState(['Coding', 'Music', 'Life']);
+    const [inputs, setInput] = useState<InputConfig[]>([
+        {
+            name: 'title',
+            type: 'text',
+            label: 'Title',
+            placeholder: 'Enter your title'
+        },
+        {
+            name: 'description',
+            type: 'textarea',
+            label: 'Description',
+            placeholder: 'Enter your description'
+        },
+        {
+            name: 'images',
+            type: 'text',
+            label: 'Images',
+            placeholder: 'Enter your images'
+        }
+    ]);
 
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selected, setSelected] = useState('Coding')
 
-    function addPost() {
+    function addPost(data: Record<string, string>) {
+        console.log(data);
 
+        
     }
 
     return (
@@ -33,7 +64,7 @@ export function Home({ isAdmin }: HomeProps) {
                 {isAdmin ? <div className="flex w-full justify-end px-10 pt-2"><Button
                         label="Add Post"
                         type="button"
-                        onClick={addPost}
+                        onClick={() => setIsDialogOpen(true)}
                     /></div> : ''}
                 <Categories
                     categories={categories}
@@ -46,6 +77,13 @@ export function Home({ isAdmin }: HomeProps) {
 
                 </div>
             </div>
+            {isDialogOpen && (
+                <Dialog
+                    inputs={inputs}
+                    onSubmit={addPost}
+                    onClose={() => setIsDialogOpen(false)}
+                />
+            )}
         </div>
     );
 }
