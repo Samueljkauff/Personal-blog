@@ -66,7 +66,6 @@ export function Admin({ setIsAdmin }: AdminProps) {
                     placeholder="Enter your email"
                     label="Email"
                     onChange={(event) => setEmail(event.currentTarget.value)}
-                    className=""
                 />
                 <Input
                     value={password}

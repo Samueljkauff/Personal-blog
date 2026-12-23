@@ -19,3 +19,12 @@
   box-shadow: var(--shadow-inset);
   @apply rounded-2xl px-10 py-5
 }
+
+.dialog {
+    background-color: var(--bg-s);
+    color: var(--text-h);
+    color-scheme: light dark;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    @apply rounded-2xl px-10 py-5;
+}
