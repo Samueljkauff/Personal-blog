@@ -15,3 +15,8 @@ export async function deleteContent(content: Content) {
     const { data } = await api.delete(`/content/delete/${content.postId}`);
     return data;
 }
+
+export async function getContent() {
+    const { data } = await api.get("/content/all");
+    return data;
+}

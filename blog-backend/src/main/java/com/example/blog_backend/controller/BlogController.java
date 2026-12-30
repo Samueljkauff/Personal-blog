@@ -1,8 +1,11 @@
 package com.example.blog_backend.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,5 +29,11 @@ public class BlogController {
         Blog blog = blogService.createBlog(request, authentication.getName());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(blog);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Blog>> getPosts() {
+        List<Blog> blogs = blogService.getBlog();
+        return ResponseEntity.ok(blogs);
     }
 }

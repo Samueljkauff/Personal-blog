@@ -1,5 +1,7 @@
 package com.example.blog_backend.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.example.blog_backend.dto.request.BlogRequestDTO;
@@ -33,5 +35,9 @@ private final UserRepository userRepository;
         post.setUser(user);
 
         return blogRepository.save(post);
-    }   
+    }
+    
+    public List<Blog> getBlog() {
+        return blogRepository.findAll();
+    }
 }

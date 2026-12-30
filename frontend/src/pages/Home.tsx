@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import Categories from "../components/Categories";
 import type { Content } from "../interfaces/Content";
 import Dialog from "../components/Dialog";
-import { createContent } from "../axios/blogService";
+import { createContent, getContent } from "../axios/blogService";
+import { ContentCard } from "../components/ContentCard";
 
 interface HomeProps {
     isAdmin: boolean,
@@ -18,6 +19,30 @@ interface InputConfig {
 
 export function Home({ isAdmin }: HomeProps) {
 
+    const [categories, setCategories] = useState([] as string[]);
+    const [selected, setSelected] = useState(categories[0]);
+
+    useEffect(() => {
+        async function fetchPosts() {
+            try {
+                const posts = await getContent();
+                setBlogs(posts);
+                const categories = [
+                ...new Set(posts.map((post: Content) => post.category))
+                ] as string[];
+
+            setCategories(categories);
+
+            console.log(posts);
+            console.log(categories);
+            } catch(e) {
+                console.error('ERROR: ', e)
+            }
+        }
+
+        fetchPosts();
+    }, [])
+
     const [blogs, setBlogs] = useState<Content[]>([{
         postId: 0,
         userId: 0,
@@ -29,7 +54,12 @@ export function Home({ isAdmin }: HomeProps) {
         updatedAt:'',
     }]);
 
-    const [categories, setCategories] = useState(['Coding', 'Music', 'Life']);
+    useEffect(() => {
+        if (categories.length > 0) {
+            setSelected(categories[0]);
+        }
+    }, [categories]);
+
     const [inputs, setInput] = useState<InputConfig[]>([
         {
             name: 'title',
@@ -52,7 +82,6 @@ export function Home({ isAdmin }: HomeProps) {
     ]);
 
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [selected, setSelected] = useState('Coding')
 
     async function addPost(data: Record<string, string>) {
         const content = {
@@ -91,7 +120,7 @@ export function Home({ isAdmin }: HomeProps) {
             </div>
             <div className="flex min-h-0 flex-1 justify-center items-center">
                 <div className="flex flex-col w-full mx-10 card justify-around h-9/10">
-
+                    <ContentCard content={blogs} category={selected} />
                 </div>
             </div>
             {isDialogOpen && (
