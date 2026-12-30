@@ -3,6 +3,7 @@ import { Button } from "../components/Button";
 import Categories from "../components/Categories";
 import type { Content } from "../interfaces/Content";
 import Dialog from "../components/Dialog";
+import { createContent } from "../axios/blogService";
 
 interface HomeProps {
     isAdmin: boolean,
@@ -53,8 +54,25 @@ export function Home({ isAdmin }: HomeProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selected, setSelected] = useState('Coding')
 
-    function addPost(data: Record<string, string>) {
-        console.log(data);
+    async function addPost(data: Record<string, string>) {
+        const content = {
+            postId: 0,
+            userId: 0,
+            title: '',
+            category: '',
+            description: '',
+            images: '',
+            createdAt: '',
+            updatedAt:'',
+            ...data
+        }
+        try {
+            const result = await createContent(content);
+            console.log(result)
+            setIsDialogOpen(false);
+        } catch(e) {
+            console.error("Failed to create post:", e);
+        }
     }
 
     return (

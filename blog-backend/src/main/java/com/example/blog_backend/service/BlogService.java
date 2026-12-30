@@ -21,8 +21,9 @@ private final UserRepository userRepository;
         this.userRepository = userRepository;
     }
 
-    public Blog createBlog(BlogRequestDTO request) {
-        User user = userRepository.findById(request.userId()).orElseThrow(() -> new EntityNotFoundException());
+    public Blog createBlog(BlogRequestDTO request, String email) {
+        User user = userRepository.findByEmail(email)
+    .orElseThrow(EntityNotFoundException::new);
 
         Blog post = new Blog();
         post.setTitle(request.title());

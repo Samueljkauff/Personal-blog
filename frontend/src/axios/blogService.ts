@@ -1,17 +1,17 @@
 import { api } from "./axios";
 import type { Content } from "../interfaces/Content";
 
-export async function createContent() {
-    const { data } = await api.post("/Content/Create");
+export async function createContent(content: Content) {
+    const { data } = await api.post("/content/create", content);
     return data;
 }
 
 export async function editContent(content: Content) {
-    const { data } = await api.put(`/Content/Update/${content.postId}`);
+    const { data } = await api.put(`/content/update/${content.postId}`);
     return data;
 }
 
 export async function deleteContent(content: Content) {
-    const { data } = await api.delete(`/Content/Delete/${content.postId}`);
+    const { data } = await api.delete(`/content/delete/${content.postId}`);
     return data;
 }

@@ -66,9 +66,11 @@ protected void doFilterInternal(
                         Collections.emptyList()
                 );
 
+    if (SecurityContextHolder.getContext().getAuthentication() == null) {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
+    }
 
     } catch (JwtException | IllegalArgumentException e) {
         SecurityContextHolder.clearContext();
