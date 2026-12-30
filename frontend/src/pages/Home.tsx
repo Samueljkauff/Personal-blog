@@ -54,8 +54,6 @@ export function Home({ isAdmin }: HomeProps) {
 
     function addPost(data: Record<string, string>) {
         console.log(data);
-
-        
     }
 
     return (
@@ -80,6 +78,7 @@ export function Home({ isAdmin }: HomeProps) {
             {isDialogOpen && (
                 <Dialog
                     inputs={inputs}
+                    categories={categories}
                     onSubmit={addPost}
                     onClose={() => setIsDialogOpen(false)}
                 />

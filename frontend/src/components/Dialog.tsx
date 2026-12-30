@@ -2,6 +2,7 @@ import { Input } from "./Input";
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Button } from "./Button";
+import { DropDown } from "./DropDown";
 
 interface InputConfig {
     name: string;
@@ -12,12 +13,15 @@ interface InputConfig {
 
 interface DialogProps {
     inputs: InputConfig[];
+    categories: string[];
     onSubmit: (data: Record<string, string>) => void;
     onClose: () => void;
 
 }
 
-function Dialog({ inputs, onSubmit, onClose }: DialogProps) {
+function Dialog({ inputs, categories, onSubmit, onClose }: DialogProps) {
+
+    const [category, setCategory] = useState('');
 
     const [formData, setFormData] = useState<Record<string, string>>(() =>
         inputs.reduce((acc, field) => ({
@@ -39,8 +43,8 @@ function Dialog({ inputs, onSubmit, onClose }: DialogProps) {
     };
 
     return (
-        <dialog className="flex flex-col items-center fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 m-0 w-1/2 h-1/2 dialog" open>
-            <form onSubmit={handleSubmit} className="w-3/4 h-full flex flex-col justify-between">
+        <dialog className="flex flex-col items-center fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 m-0 w-1/2 h-fit max-h-[90vh] dialog" open>
+            <form onSubmit={handleSubmit} className="w-3/4 h-fit flex flex-col justify-between gap-y-4">
                 <h1 className="text-center font-bold text-xl">Create a New Post</h1>
                 <hr />
 
@@ -71,6 +75,9 @@ function Dialog({ inputs, onSubmit, onClose }: DialogProps) {
                         )}
                     </div>
                 ))}
+                <DropDown label="Category" options={categories} value={category} onChange={setCategory} />
+
+                {category !== 'choose' && !categories.includes(category) && (<Input value={category} placeholder="Create a new category" type="text" label="Create a Category" onChange={(event) => setCategory(event.target.value)} />)}
                 <div className="flex justify-between">
                     <Button label="Close" type="button" onClick={onClose}/>
                     <Button label="Post" type="submit" />
