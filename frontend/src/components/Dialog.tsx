@@ -39,7 +39,25 @@ function Dialog({ inputs, categories, onSubmit, onClose }: DialogProps) {
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        onSubmit(formData);
+
+        for (const field in formData) {
+            if (field === 'images') continue;
+
+            if (formData[field].trim() === '') {
+                alert(`${field} cannot be blank.`);
+                return;
+            }
+        }
+
+        if (category.trim() === '') {
+            alert('Category cannot be blank.');
+            return;
+        }
+
+        onSubmit({
+            ...formData,
+            category: category
+        });
     };
 
     return (

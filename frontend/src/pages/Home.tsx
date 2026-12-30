@@ -21,6 +21,7 @@ export function Home({ isAdmin }: HomeProps) {
         postId: 0,
         userId: 0,
         title: '',
+        category: '',
         description: '',
         images: '',
         createdAt: '',
