@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Content } from "../interfaces/Content";
 
 interface ContentCardProps {
@@ -9,9 +10,9 @@ export function ContentCard({ content, category }: ContentCardProps) {
     return (
         <>
             {content.map((post) => post.category === category && (
-                <div className="content-card inline">
+                <Link to={`/posts/${post.id}`} className="content-card inline transition-transform duration-200 ease-in-out hover:-translate-y-1" key={post.id}>
                     <h1 className="text-2xl inline" >{post.title} </h1>
-                    <p className="inline text-xs">
+                    <p className="inline text-xs font-bold">
                         {post.createdAt
                             ? new Date(post.createdAt).toLocaleDateString("en-US", {
                                 year: "numeric",
@@ -21,7 +22,7 @@ export function ContentCard({ content, category }: ContentCardProps) {
                             : "Date unavailable"}
                     </p>
                     <p>{post.description}</p>
-                </div>
+                </Link>
             ))}
         </>
     )

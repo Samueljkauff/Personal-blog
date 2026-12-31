@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,7 +34,13 @@ public class BlogController {
 
     @GetMapping("/all")
     public ResponseEntity<List<Blog>> getPosts() {
-        List<Blog> blogs = blogService.getBlog();
+        List<Blog> blogs = blogService.getBlogs();
         return ResponseEntity.ok(blogs);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Blog> getPost(@PathVariable int id) {
+        Blog post = blogService.getBlog(id);
+        return ResponseEntity.ok(post);
     }
 }

@@ -30,7 +30,7 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/login", "/api/auth/csrf").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/content/posts/all").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/content/all", "/api/content/{id}").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

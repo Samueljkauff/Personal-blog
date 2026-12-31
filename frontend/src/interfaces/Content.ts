@@ -1,6 +1,6 @@
 
 export interface Content {
-    postId?: number,
+    id: number,
     userId: number,
     title: string,
     category: string,

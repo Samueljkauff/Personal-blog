@@ -33,8 +33,6 @@ export function Home({ isAdmin }: HomeProps) {
 
             setCategories(categories);
 
-            console.log(posts);
-            console.log(categories);
             } catch(e) {
                 console.error('ERROR: ', e)
             }
@@ -44,7 +42,7 @@ export function Home({ isAdmin }: HomeProps) {
     }, [])
 
     const [blogs, setBlogs] = useState<Content[]>([{
-        postId: 0,
+        id: 0,
         userId: 0,
         title: '',
         category: '',
@@ -85,7 +83,7 @@ export function Home({ isAdmin }: HomeProps) {
 
     async function addPost(data: Record<string, string>) {
         const content = {
-            postId: 0,
+            id: 0,
             userId: 0,
             title: '',
             category: '',
@@ -97,7 +95,6 @@ export function Home({ isAdmin }: HomeProps) {
         }
         try {
             const result = await createContent(content);
-            console.log(result)
             setIsDialogOpen(false);
         } catch(e) {
             console.error("Failed to create post:", e);

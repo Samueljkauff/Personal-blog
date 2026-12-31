@@ -37,7 +37,11 @@ private final UserRepository userRepository;
         return blogRepository.save(post);
     }
     
-    public List<Blog> getBlog() {
+    public List<Blog> getBlogs() {
         return blogRepository.findAll();
+    }
+
+    public Blog getBlog(int id) {
+        return blogRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Post does not exist"));
     }
 }

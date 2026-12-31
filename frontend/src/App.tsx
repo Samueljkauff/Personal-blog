@@ -5,6 +5,7 @@ import { Layout } from './layouts/Layout'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
 import { Admin } from './pages/Admin'
+import { Post } from './pages/Post'
 import { useEffect, useState } from 'react'
 import { getCsrfToken } from './axios/authService'
 
@@ -25,6 +26,7 @@ function App() {
           <Route path='/about' element={<About/>} />
           <Route path='/' element={<Home isAdmin={isAdmin} />} />
           <Route path='/admin' element={<Admin setIsAdmin={setIsAdmin} />} />
+          <Route path="/posts/:id" element={<Post />} />
       </Route>
     </Routes>
 
