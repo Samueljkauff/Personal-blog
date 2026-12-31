@@ -9,7 +9,7 @@ export function ContentCard({ content, category }: ContentCardProps) {
     return (
         <>
             {content.map((post) => post.category === category && (
-                <div className="card flex flex-col">
+                <div className="content-card inline">
                     <h1 className="text-2xl inline" >{post.title} </h1>
                     <p className="inline text-xs">
                         {post.createdAt

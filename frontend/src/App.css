@@ -20,6 +20,13 @@
   @apply rounded-2xl px-10 py-5
 }
 
+.content-card {
+    background-color: var(--bg-t);
+    box-shadow: var(--shadow);
+    border-color: var(--text-h);
+    @apply rounded-2xl px-10 py-5 bg-(--bg-s)
+}
+
 .dialog {
     background-color: var(--bg-s);
     color: var(--text-h);
