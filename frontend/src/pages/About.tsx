@@ -24,7 +24,7 @@ export function About() {
                     </p>
                 </div>
                 <div className="flex flex-col gap-3">
-                    <h2 className="text-2xl">No AI Safe Space</h2>
+                    <h2 className="text-2xl">AI Free Space</h2>
                     <p>With the dead internet theory just around the corner I decided that I was going to make this platform a strictly
                         no AI space. I wanted to do this because first of all what's the point of a personal blog if an AI is going to
                         write it and second of all once the internet is dead at least we'll have this site. So if sometimes the writting

@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@tabler/icons-react": "^3.65.0",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.22.0",
     "react-router": "^8.5.3",
